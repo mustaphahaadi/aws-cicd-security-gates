@@ -1,0 +1,10 @@
+# Accepted findings. Every entry needs a reason a reviewer can check, and
+# vulnerability entries need an expiry so the decision is revisited.
+#
+# Format: https://trivy.dev/latest/docs/configuration/filtering/#trivyignoreyaml
+
+misconfigurations: []
+
+vulnerabilities: []
+
+secrets: []
