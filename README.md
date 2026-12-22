@@ -199,6 +199,14 @@ environments.
   manager, and is tested that way in CI before it is published.
 - ECR tags are immutable and each image is tagged with its commit SHA.
 
+## Use it as a lab
+
+[aws-cicd-security-gates-lab](https://github.com/mustaphahaadi/aws-cicd-security-gates-lab)
+is the teaching version of this repository: the same pipeline with ten
+deliberate security flaws, from stored access keys to a scanner that cannot
+fail. Learners fix them until `make verify` passes, and a `solution` branch
+holds the answers, one task per commit.
+
 ## Layout
 
 ```
