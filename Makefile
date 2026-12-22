@@ -67,11 +67,12 @@ $(PY)/pytest: app/requirements.txt app/requirements-dev.txt
 	python3 -m venv .venv
 	$(PY)/pip install --quiet -r app/requirements.txt -r app/requirements-dev.txt
 
-test: $(PY)/pytest ## Lint, unit tests and the deploy/rollback script tests
+test: $(PY)/pytest ## Lint, unit tests, rollback script tests and pipeline policy checks
 	$(PY)/ruff check app
 	$(PY)/ruff format --check app
 	$(PY)/pytest -q
 	scripts/tests/deploy_test.sh
+	$(PY)/python scripts/tests/pipeline_policy_test.py
 
 verify-infra: ## fmt, validate and test the pipeline's IAM against a mocked provider
 	$(TF) fmt -check -recursive

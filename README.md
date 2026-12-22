@@ -22,7 +22,7 @@ It deploys the sample app onto the stack from
 
 | Stage | Runs on | What stops the pipeline |
 |---|---|---|
-| Lint and unit tests | every push and pull request | a `ruff` finding (including bandit security rules), a failing test, a broken rollback script |
+| Lint and unit tests | every push and pull request | a `ruff` finding (including bandit security rules), a failing test, a broken rollback script, a pipeline policy violation |
 | Source scan | every push and pull request | a committed secret, a vulnerable dependency, a Dockerfile or Terraform misconfiguration |
 | Pipeline IAM tests | every push and pull request | a trust policy or permission wider than intended |
 | Image scan | every push and pull request | a HIGH or CRITICAL vulnerability with a released fix |
@@ -68,6 +68,14 @@ Scenario: new tasks never become healthy          -> fails, ECS rolled back
 Scenario: healthy tasks, wrong version served     -> fails, script rolled back
 ```
 
+## The pipeline is tested too
+
+The workflow is security-critical code, so its rules are checked like code.
+`scripts/tests/pipeline_policy_test.py` fails the build if a change unpins an
+action, widens the token's permissions, references a stored AWS key, lets a
+gate fail quietly, or moves the credential step ahead of the image scan.
+Fifteen checks, run on every push.
+
 ## What the gates caught while building this
 
 The first image built for this project failed its own gate with five HIGH
@@ -89,7 +97,7 @@ adding an exception, and `.trivyignore.yaml` stays empty.
 
 | Command | What it does |
 |---|---|
-| `make verify` | Lint, unit tests, rollback script tests, IAM tests, source scan, image scan |
+| `make verify` | Lint, unit tests, rollback script tests, pipeline policy checks, IAM tests, source scan, image scan |
 | `make test` | Lint and tests only |
 | `make scan` | Both security gates, exactly as the pipeline runs them |
 | `make up` | Create the OIDC provider and two roles, set the GitHub repository variables, create the `production` environment limited to `main` |
@@ -200,7 +208,7 @@ scripts/
   scan.sh           The security gates (used by CI and by make scan)
   deploy.sh         Roll out, verify, roll back
   smoke.sh          Post-deploy check through the load balancer
-  tests/            deploy.sh tests and the fake aws and curl they use
+  tests/            deploy.sh tests with a fake aws and curl; pipeline policy checks
 .github/workflows/  pipeline.yml
 docs/               Walkthrough script; diagrams and their generator
 ```

@@ -40,6 +40,8 @@ jobs:
         run: pytest -q
       - name: Deploy and rollback script tests
         run: scripts/tests/deploy_test.sh
+      - name: Pipeline policy checks
+        run: python scripts/tests/pipeline_policy_test.py
 
   source-scan:
     name: "Gate: secrets, dependencies, IaC"
