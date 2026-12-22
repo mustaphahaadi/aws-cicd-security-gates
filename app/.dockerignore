@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+compose.yaml
+tests/
+requirements-dev.txt
+.pytest_cache/
+.ruff_cache/
