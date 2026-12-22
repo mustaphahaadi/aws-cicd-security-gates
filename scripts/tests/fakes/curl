@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Fake curl for deploy_test.sh: answers as the app would, with whichever
+# version the fake service is currently "serving".
+set -euo pipefail
+
+url="${*: -1}"
+case "$url" in
+  */healthz) echo '{"status":"ok"}' ;;
+  */readyz) echo '{"status":"ready"}' ;;
+  *) jq -n --arg v "$(cat "$FAKE_STATE/serving")" '{version: $v}' ;;
+esac

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Fake AWS CLI for deploy_test.sh. Keeps the "service" in $FAKE_STATE and
+# behaves according to $FAKE_SCENARIO (ok | unhealthy | wrong).
+set -euo pipefail
+
+OLD="arn:aws:ecs:us-east-1:111122223333:task-definition/foundation-dev:7"
+NEW="arn:aws:ecs:us-east-1:111122223333:task-definition/foundation-dev:8"
+
+echo "$1 $2" >>"$FAKE_STATE/calls"
+
+arg() { # arg <flag> "$@" -> value following the flag
+  local flag=$1
+  shift
+  while [ $# -gt 0 ]; do
+    if [ "$1" = "$flag" ]; then echo "$2"; return; fi
+    shift
+  done
+}
+
+case "$1 $2" in
+  "ecs describe-services")
+    current="$(cat "$FAKE_STATE/current")"
+    jq -n --arg td "$current" '{services: [{taskDefinition: $td,
+      deployments: [{status: "PRIMARY", taskDefinition: $td, rolloutState: "COMPLETED"}]}]}'
+    ;;
+  "ecs describe-task-definition")
+    jq -n --arg arn "$OLD" '{taskDefinition: {
+      taskDefinitionArn: $arn, revision: 7, status: "ACTIVE", registeredAt: 1, registeredBy: "x",
+      requiresAttributes: [], compatibilities: ["FARGATE"],
+      family: "foundation-dev", cpu: "256", memory: "512", networkMode: "awsvpc",
+      requiresCompatibilities: ["FARGATE"],
+      executionRoleArn: "arn:aws:iam::111122223333:role/foundation-dev-ecs-execution",
+      taskRoleArn: "arn:aws:iam::111122223333:role/foundation-dev-ecs-task",
+      containerDefinitions: [{name: "app", image: "repo:old",
+        environment: [{name: "APP_VERSION", value: "old-version"}, {name: "DB_HOST", value: "db.internal"}],
+        secrets: [{name: "DB_PASSWORD", valueFrom: "arn:aws:secretsmanager:us-east-1:111122223333:secret:x:password::"}]}]}}'
+    ;;
+  "ecs register-task-definition")
+    file="$(arg --cli-input-json "$@")"
+    cp "${file#file://}" "$FAKE_STATE/registered.json"
+    jq -n --arg arn "$NEW" '{taskDefinition: {taskDefinitionArn: $arn}}'
+    ;;
+  "ecs update-service")
+    target="$(arg --task-definition "$@")"
+    if [ "$target" = "$NEW" ] && [ "$FAKE_SCENARIO" = "unhealthy" ]; then
+      : # circuit breaker: the service stays on the old task definition
+    else
+      echo "$target" >"$FAKE_STATE/current"
+      if [ "$target" = "$NEW" ] && [ "$FAKE_SCENARIO" = "ok" ]; then echo "new-version" >"$FAKE_STATE/serving"; fi
+      if [ "$target" = "$OLD" ]; then echo "old-version" >"$FAKE_STATE/serving"; fi
+    fi
+    echo '{}'
+    ;;
+  "ecs wait")
+    ;;
+  *)
+    echo "fake aws: unexpected call: $*" >&2
+    exit 97
+    ;;
+esac
