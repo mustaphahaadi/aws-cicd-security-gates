@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 720" width="1680" height="720" role="img" aria-label="Deploy and automatic rollback">
+<title>Deploy and automatic rollback</title>
+<defs>
+<marker id="a0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#232F3E"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#DD344C"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9,5 L0,9.2 z" fill="#7D8998"/></marker>
+</defs>
+<rect width="1680" height="720" fill="#FFFFFF"/>
+<text x="40" y="54" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="27" font-weight="700" fill="#232F3E" text-anchor="start">A bad release takes itself back out</text>
+<text x="40" y="82" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="400" fill="#5F6B7A" text-anchor="start">Two independent checks. ECS judges whether the new tasks are healthy; the pipeline judges whether the service is right.</text>
+<rect x="40" y="180" width="270" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBE1" stroke-width="1.5"/>
+<text x="58" y="212" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#232F3E" text-anchor="start">1  Register</text>
+<text x="58" y="236" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">Copy the running task definition,</text>
+<text x="58" y="256" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">swap in the new image digest</text>
+<text x="58" y="276" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">and version</text>
+<rect x="350" y="180" width="270" height="130" rx="8" fill="#FFFFFF" stroke="#D5DBE1" stroke-width="1.5"/>
+<text x="368" y="212" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#232F3E" text-anchor="start">2  Roll out</text>
+<text x="368" y="236" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">ECS starts new tasks and keeps</text>
+<text x="368" y="256" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">100% of capacity healthy</text>
+<text x="368" y="276" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">while it replaces the old ones</text>
+<polygon points="790,170.0 915.0,245.0 790,320.0 665.0,245.0" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="790" y="241.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="700" fill="#232F3E" text-anchor="middle">New tasks healthy?</text>
+<text x="790" y="259.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="400" fill="#5F6B7A" text-anchor="middle">judged by ECS</text>
+<polygon points="1130,170.0 1255.0,245.0 1130,320.0 1005.0,245.0" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="1130" y="241.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="700" fill="#232F3E" text-anchor="middle">Smoke test passes?</text>
+<text x="1130" y="259.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="400" fill="#5F6B7A" text-anchor="middle">judged by the pipeline</text>
+<rect x="1340" y="180" width="300" height="130" rx="8" fill="#EEF6EA" stroke="#1D8102" stroke-width="1.5"/>
+<text x="1358" y="212" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#1D8102" text-anchor="start">Deployed</text>
+<text x="1358" y="236" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">The service is serving the new</text>
+<text x="1358" y="256" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">version. The run is green and</text>
+<text x="1358" y="276" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">links to the live URL.</text>
+<path d="M310,245.0 L344,245.0" fill="none" stroke="#232F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M620,245.0 L660,245.0" fill="none" stroke="#232F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M915,245.0 L1000,245.0" fill="none" stroke="#232F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<path d="M1255,245.0 L1334,245.0" fill="none" stroke="#232F3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<g>
+<rect x="938.56" y="216.0" width="36.879999999999995" height="22" rx="11" fill="#FFFFFF" stroke="#1D8102" stroke-width="1"/>
+<text x="957" y="231.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="600" fill="#1D8102" text-anchor="middle">yes</text>
+</g>
+<g>
+<rect x="1275.56" y="216.0" width="36.879999999999995" height="22" rx="11" fill="#FFFFFF" stroke="#1D8102" stroke-width="1"/>
+<text x="1294" y="231.0" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="600" fill="#1D8102" text-anchor="middle">yes</text>
+</g>
+<rect x="640" y="430" width="300" height="150" rx="8" fill="#FDF3F4" stroke="#DD344C" stroke-width="1.5"/>
+<text x="658" y="462" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#DD344C" text-anchor="start">ECS circuit breaker</text>
+<text x="658" y="486" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">ECS stops the rollout and returns</text>
+<text x="658" y="506" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">the service to the last working</text>
+<text x="658" y="526" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">task definition by itself.</text>
+<text x="658" y="546" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">The script detects this and fails.</text>
+<rect x="980" y="430" width="300" height="150" rx="8" fill="#FDF3F4" stroke="#DD344C" stroke-width="1.5"/>
+<text x="998" y="462" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#DD344C" text-anchor="start">Pipeline rollback</text>
+<text x="998" y="486" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">/healthz, /readyz or the served</text>
+<text x="998" y="506" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">version is wrong. The script</text>
+<text x="998" y="526" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">redeploys the previous task</text>
+<text x="998" y="546" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">definition and waits for it.</text>
+<path d="M790,320.0 L790,424" fill="none" stroke="#DD344C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1)"/>
+<path d="M1130,320.0 L1130,424" fill="none" stroke="#DD344C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1)"/>
+<g>
+<rect x="775.04" y="361" width="29.919999999999998" height="22" rx="11" fill="#FFFFFF" stroke="#DD344C" stroke-width="1"/>
+<text x="790" y="376" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="600" fill="#DD344C" text-anchor="middle">no</text>
+</g>
+<g>
+<rect x="1115.04" y="361" width="29.919999999999998" height="22" rx="11" fill="#FFFFFF" stroke="#DD344C" stroke-width="1"/>
+<text x="1130" y="376" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="12" font-weight="600" fill="#DD344C" text-anchor="middle">no</text>
+</g>
+<rect x="640" y="618" width="640" height="62" rx="8" fill="#FFFFFF" stroke="#D5DBE1" stroke-width="1.5"/>
+<text x="960" y="645" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="14" font-weight="700" fill="#232F3E" text-anchor="middle">Either way: users stay on the previous version and the run is marked failed.</text>
+<text x="960" y="666" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="middle">The reason is written to the run summary.</text>
+<path d="M790,580 L790,612" fill="none" stroke="#7D8998" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2)"/>
+<path d="M1130,580 L1130,612" fill="none" stroke="#7D8998" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a2)"/>
+<rect x="40" y="430" width="560" height="150" rx="8" fill="#F7F9FA" stroke="#D5DBE1" stroke-width="1.5"/>
+<text x="58" y="462" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="15" font-weight="700" fill="#232F3E" text-anchor="start">What the smoke test checks</text>
+<text x="58" y="486" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">Through the load balancer, the way a user arrives:</text>
+<text x="58" y="506" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">/healthz answers 200, so the process is up</text>
+<text x="58" y="526" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">/readyz answers 200, so it can reach the database</text>
+<text x="58" y="546" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="400" fill="#5F6B7A" text-anchor="start">/ reports the commit that was just deployed</text>
+</svg>
